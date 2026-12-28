@@ -1,0 +1,10 @@
+# Local development database only. The password is a placeholder, not a real secret.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: relay
+      POSTGRES_USER: relay
+      POSTGRES_PASSWORD: relay_local_password
+    ports:
+      - "5432:5432"

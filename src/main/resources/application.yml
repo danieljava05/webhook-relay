@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: webhook-relay
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/relay}
+    username: ${DB_USERNAME:relay}
+    password: ${DB_PASSWORD:relay_local_password}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+relay:
+  # Required. The app refuses to start without it. Send it as the X-Api-Key header.
+  api-key: ${RELAY_API_KEY:}
+  delivery:
+    max-attempts: 8
+    base-delay: 10s
+    max-delay: 1h
+    timeout: 10s
+    batch-size: 20
+    lease: 60s
+    # Leave false in production: stops endpoints from pointing at private or loopback addresses.
+    allow-private-targets: false
+  worker:
+    enabled: true
+    poll-millis: 1000
